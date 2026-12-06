@@ -304,7 +304,8 @@ void AeroSphereElementGraph16Editor::openGraphContextMenu(juce::Point<int> scree
             menu.addSubMenu(kv.first, kv.second);
     }
 
-    menu.showMenuAsync(juce::Rectangle<int>(screenPos.x, screenPos.y, 2, 2));
+    menu.showMenuAsync(juce::PopupMenu::Options().withTargetScreenArea(juce::Rectangle<int>(screenPos.x, screenPos.y, 1, 1)));
+
 }
 
 void AeroSphereElementGraph16Editor::mouseDown(const juce::MouseEvent& e)

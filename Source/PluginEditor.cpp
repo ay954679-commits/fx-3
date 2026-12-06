@@ -311,7 +311,7 @@ void AeroSphereElementGraph16Editor::mouseDown(const juce::MouseEvent& e)
 {
     if (e.mods.isRightButtonDown())
     {
-        openGraphContextMenu(localToScreen(e.getPosition()));
+        openGraphContextMenu(localPointToGlobal(e.getPosition()));
         return;
     }
 

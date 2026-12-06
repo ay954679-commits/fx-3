@@ -9,7 +9,7 @@ static auto makeReal16OutBuses()
         static BusesProperties create()
         {
             BusesProperties props;
-            props.addBus(true, "Input 16-Ch", juce::AudioChannelSet::discreteChannels(16), true);
+            props.addBus(true,  "Input 16-Ch",  juce::AudioChannelSet::discreteChannels(16), true);
             props.addBus(false, "Output 16-Ch", juce::AudioChannelSet::discreteChannels(16), true);
             return props;
         }
@@ -245,12 +245,13 @@ void AeroSphereElementGraph16Processor::scanSystemVst3Plugins()
     for (int i = 0; i < formatManager.getNumFormats(); ++i)
     {
         auto* fmt = formatManager.getFormat(i);
-             if (fmt != nullptr && fmt->getName().containsIgnoreCase("VST3"))
+        if (fmt != nullptr && fmt->getName().containsIgnoreCase("VST3"))
         {
             for (const auto& file : searchPath.findChildFiles(juce::File::findFilesAndDirectories, true, "*.vst3"))
                 knownPlugins.scanAndAddFile(file.getFullPathName(), true, scannedVst3s, *fmt);
         }
-
+    }
+}
 
 bool AeroSphereElementGraph16Processor::addVst3NodeToGraph(const juce::PluginDescription& desc,
                                                           float xNorm, float yNorm, juce::String& errOut)

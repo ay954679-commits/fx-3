@@ -2,12 +2,19 @@
 #include "PluginEditor.h"
 #include <algorithm>
 
-static juce::AudioProcessor::BusesProperties makeReal16OutBuses()
+static auto makeReal16OutBuses()
 {
-    juce::AudioProcessor::BusesProperties props;
-    props.addBus(true,  "Input 16-Ch",  juce::AudioChannelSet::discreteChannels(16), true);
-    props.addBus(false, "Output 16-Ch", juce::AudioChannelSet::discreteChannels(16), true);
-    return props;
+    struct BusHelper : private juce::AudioProcessor
+    {
+        static BusesProperties create()
+        {
+            BusesProperties props;
+            props.addBus(true, "Input 16-Ch", juce::AudioChannelSet::discreteChannels(16), true);
+            props.addBus(false, "Output 16-Ch", juce::AudioChannelSet::discreteChannels(16), true);
+            return props;
+        }
+    };
+    return BusHelper::create();
 }
 
 static inline void fastHadamard16(std::array<float, 16>& v) noexcept

@@ -245,12 +245,12 @@ void AeroSphereElementGraph16Processor::scanSystemVst3Plugins()
     for (int i = 0; i < formatManager.getNumFormats(); ++i)
     {
         auto* fmt = formatManager.getFormat(i);
-        if (fmt != nullptr && fmt->getName().containsIgnoreCase("VST3"))
+             if (fmt != nullptr && fmt->getName().containsIgnoreCase("VST3"))
         {
-            knownPlugins.scanAndAddFiles(*fmt, searchPath, scannedVst3s, true);
+            for (const auto& file : searchPath.findChildFiles(juce::File::findFilesAndDirectories, true, "*.vst3"))
+                knownPlugins.scanAndAddFile(file.getFullPathName(), true, scannedVst3s, *fmt);
         }
-    }
-}
+
 
 bool AeroSphereElementGraph16Processor::addVst3NodeToGraph(const juce::PluginDescription& desc,
                                                           float xNorm, float yNorm, juce::String& errOut)

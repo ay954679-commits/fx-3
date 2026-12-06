@@ -24,10 +24,10 @@ jobs:
         run: cmake -B build -A x64
 
       - name: Build VST3 Plugin
-        run: cmake --build build --config Release --target AeroSphere32OutAzimuthFX_VST3
+        run: cmake --build build --config Release
 
       - name: Upload VST3 Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: AeroSphere32OutAzimuthFX-VST3-Windows
-          path: build/AeroSphere32OutAzimuthFX_artefacts/Release/VST3/*.vst3
+          name: VST3-Plugin-Windows
+          path: build/**/*_artefacts/Release/VST3/*.vst3

@@ -225,19 +225,24 @@ void AeroSphereElementGraph16Editor::openGraphContextMenu(juce::Point<int> scree
 
     juce::PopupMenu::Item itemAIn("Audio Inputs");
     itemAIn.setTicked(audioProcessor.audioInputsEnabled);
-    menu.addItem(itemAIn, [this] { audioProcessor.audioInputsEnabled = !audioProcessor.audioInputsEnabled; repaint(); });
+    itemAIn.setAction([this] { audioProcessor.audioInputsEnabled = !audioProcessor.audioInputsEnabled; repaint(); });
+    menu.addItem(itemAIn);
 
     juce::PopupMenu::Item itemAOut("Audio Outputs");
     itemAOut.setTicked(audioProcessor.audioOutputsEnabled);
-    menu.addItem(itemAOut, [this] { audioProcessor.audioOutputsEnabled = !audioProcessor.audioOutputsEnabled; repaint(); });
+    itemAOut.setAction([this] { audioProcessor.audioOutputsEnabled = !audioProcessor.audioOutputsEnabled; repaint(); });
+    menu.addItem(itemAOut);
 
     juce::PopupMenu::Item itemMIn("MIDI Input");
     itemMIn.setTicked(audioProcessor.midiInputEnabled);
-    menu.addItem(itemMIn, [this] { audioProcessor.midiInputEnabled = !audioProcessor.midiInputEnabled; repaint(); });
+    itemMIn.setAction([this] { audioProcessor.midiInputEnabled = !audioProcessor.midiInputEnabled; repaint(); });
+    menu.addItem(itemMIn);
 
     juce::PopupMenu::Item itemMOut("MIDI Output");
     itemMOut.setTicked(audioProcessor.midiOutputEnabled);
-    menu.addItem(itemMOut, [this] { audioProcessor.midiOutputEnabled = !audioProcessor.midiOutputEnabled; repaint(); });
+    itemMOut.setAction([this] { audioProcessor.midiOutputEnabled = !audioProcessor.midiOutputEnabled; repaint(); });
+    menu.addItem(itemMOut);
+
 
     menu.addSeparator();
     menu.addItem("Change orientation...", [this] { audioProcessor.gatherNodesLayout(); repaint(); });
